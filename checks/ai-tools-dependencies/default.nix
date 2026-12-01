@@ -93,8 +93,8 @@
   referenceProblems = referenceProblemsIn rawDeps validTargets skillNames;
   cycleProblems = builtins.map (name: "skill '${name}' participates in a dependency cycle") (cyclicNodesIn graph skillNames);
 
-  # Validate authored dependencies only. Upstream impeccable is published too,
-  # but keeps its own contract and has no local metadata.json.
+  # Validate authored dependencies only. Impeccable and Functional Design are
+  # published too, but do not use the authored metadata.json contract.
   clients = {
     collection = [
       "aytordev-pen-ops"
@@ -102,7 +102,6 @@
       "ci-debugging"
       "dotfiles-coder"
       "expectations"
-      "functional"
       "mutation-testing"
       "nix"
       "refactoring"
@@ -159,7 +158,6 @@
       "ci-debugging"
       "dotfiles-coder"
       "expectations"
-      "functional"
       "mutation-testing"
       "nix"
       "refactoring"

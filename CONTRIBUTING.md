@@ -79,9 +79,10 @@ decision and its consequences; keep them short and readable.
 - **Style guide reference**: see the `nix` and `dotfiles-coder` skills in
   `modules/common/ai-tools/skills/`, plus the per-directory `AGENTS.md`.
 - **AI ownership**: follow the [native adoption guide](modules/common/ai-tools/README.md).
-  The repository publishes fifty-five authored skills, unmodified upstream
-  Impeccable, and two packaged GoogleChrome skills. Local metadata contracts apply only to authored folders; native
-  Gentle AI owns Pi's workflow.
+  The repository publishes fifty-four authored skills, unmodified Impeccable,
+  two packaged GoogleChrome skills, and Yutna's portable Functional Design set.
+  Local metadata contracts apply only to authored folders. Native Gentle AI owns
+  Pi's workflow; consumer projects own their own `AGENTS.md`.
 
 ## Notes
 

@@ -98,8 +98,7 @@ type-check, say so instead of asserting compliance.
 - `rules/config-tsconfig.md` — compiler settings.
 - `references/provenance.md` — upstream source, revision, and license notice.
 
-Immutability typing (`readonly`, `ReadonlyArray<T>`) belongs to the companion
-`functional` skill when this collection is installed. Without it, apply the rule
-directly: mark every property `readonly` and every array `ReadonlyArray<T>` or
-`readonly T[]` where immutability is part of the contract, and remember the
-compiler enforces only shallow immutability.
+Where immutability is part of the contract, mark every property `readonly`
+and every array `ReadonlyArray<T>` or `readonly T[]`. The compiler enforces
+only shallow immutability. Use the Functional Design set for broader design
+guidance when it is available.

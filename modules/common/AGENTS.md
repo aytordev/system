@@ -29,35 +29,24 @@ precedent, and the packs themselves are Home Manager modules under
 
 ### AI Tools (`ai-tools/`)
 
-`ai-tools/catalog.nix` owns the fifty-eight-entry pure-data inventory: two local
-skills (`dotfiles-coder`, `nix`), fifty-three adapted skills (
-`acceptance-review`, `api-design`, `aytordev-pen-ops`, `bff-design`,
-`bff-entry-points`, `characterisation-tests`, `ci-debugging`, `cli-design`,
-`codebase-design`, `debugging`, `diagrams`, `domain-driven-design`,
-`double-check`, `evaluate-existing-solutions`, `event-sourcing`,
-`expectations`, `find-gaps`, `find-skills`, `finding-seams`,
-`folder-structure`, `front-end-testing`, `functional`, `graph-engineering`,
-`hexagonal-architecture`, `improve-codebase-architecture`, `mutation-testing`,
-`observability`, `panel-review`, `planning`,
-`production-parity-skill-builder`, `react-performance`, `react-testing`,
-`reduce-system-complexity`, `refactoring`, `render-code-shape`,
-`secure-oauth-oidc`, `skill-creator`, `skill-registry`, `specification`,
-`stack-pull-requests`, `story-splitting`, `storyboard`, `structure-codebase`,
-`tdd`, `teach-me`, `technical-writing`, `test-design-reviewer`, `testing`,
-`twelve-factor`, `typescript-strict`, `ubiquitous-language`, `wtf`, `xstate`), and intact upstream
-`impeccable` and packaged adaptations `modern-web-guidance` and `chrome-extensions`.
-The fifty-five authored folders bundle their own support. Catalog provenance pointers preserve
+The pure-data `ai-tools/catalog.nix` owns the 100-entry inventory: fifty-four
+authored skills, intact upstream Impeccable, two packaged GoogleChrome skills,
+and Yutna's 43 packaged Functional Design skills.
+See [Current Inventory](ai-tools/AGENTS.md#current-inventory) for the authored
+folders and the packaged names manifest. Catalog provenance pointers preserve
 local metadata authority; manual update policies introduce no updater.
 
-`ai-tools/upstream/impeccable/` owns private standalone package recipes and reads
+`ai-tools/upstream/impeccable/` owns standalone package recipes and reads
 catalog pins. Public `packages/impeccable-{engine,skills}/package.nix` files are
-thin direct-import adapters. Impeccable's payload stays unmodified. `ai-tools/upstream/modern-web-guidance/`
-owns the offline GoogleChrome CLI and adapted skill projections; both packages
-remain outside the authored metadata contract. Home Manager's `ai-skills`
-capability derives all fifty-eight sources from the catalog, assembles the neutral
-XDG collection, and publishes recursive file links and the guidance CLI to the
-enabled Pi client. Native Gentle AI owns Pi's workflow;
-this subtree does not distribute agents or commands.
+thin direct-import adapters. Impeccable's payload stays unmodified.
+`ai-tools/upstream/modern-web-guidance/` owns the offline GoogleChrome CLI and
+adapted skill projections. Functional Design's package owns its source pin and
+portability adaptations; the catalog consumes only its names and packaged
+locations. None uses the authored metadata contract. Home Manager's `ai-skills`
+capability derives publication from the catalog, assembles the neutral XDG
+collection, and publishes recursive file links and the guidance CLI to the
+enabled Pi client. Native Gentle AI owns Pi's workflow; this subtree does not
+distribute agents or commands.
 
 `ai-tools/ai-skills.nix` is explicitly included by `mkHomeModules` in
 `libraries/system/common/default.nix`. It uses Home Manager options; its location

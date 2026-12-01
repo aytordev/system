@@ -127,8 +127,8 @@ naming follows the REST conventions; contract-first was actually followed.
   input/output separation, caching.
 - `references/provenance.md` — upstream source, revisions, and licence notice.
 
-Companion skills are optional here. When a TypeScript type-pattern, functional,
-or testing skill is not installed, apply the rules directly: parse, don't
+Companion skills are optional here. Without TypeScript, Functional Design, or
+testing guidance, apply the rules directly: parse, don't
 assert, at trust boundaries; keep domain invariants with their owner; and prove
 API behavior through contract tests before shipping. A BFF-design companion
 legitimately relaxes versioning discipline for a single-consumer BFF deployed

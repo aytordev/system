@@ -177,7 +177,6 @@
     "ci-debugging"
     "dotfiles-coder"
     "expectations"
-    "functional"
     "mutation-testing"
     "nix"
     "refactoring"
@@ -229,7 +228,9 @@
     "storyboard"
   ];
   googleSkills = ["chrome-extensions" "modern-web-guidance"];
-  names = lib.sort builtins.lessThan (localNames ++ ["impeccable"] ++ googleSkills);
+  functionalDesignNames = import ../../modules/common/ai-tools/upstream/functional-design/names.nix;
+  names = lib.sort builtins.lessThan (localNames ++ ["impeccable"] ++ googleSkills ++ functionalDesignNames);
+  functionalDesign = "${pkgs.aytordev.functional-design-skills}/share/functional-design-skills";
   upstream = "${pkgs.aytordev.impeccable-skills}/share/impeccable";
   modernWeb = pkgs.aytordev.modern-web-guidance;
   source = name:
@@ -237,6 +238,8 @@
     then upstream
     else if lib.elem name googleSkills
     then "${modernWeb}/share/modern-web-guidance/skills/${name}"
+    else if lib.elem name functionalDesignNames
+    then "${functionalDesign}/${name}"
     else ../../modules/common/ai-tools/skills + "/${name}";
   targets = home: map (file: file.target) (builtins.attrValues home.home.file);
   under = root: home: lib.sort builtins.lessThan (lib.filter (lib.hasPrefix root) (targets home));
@@ -513,6 +516,10 @@ in
       printf 'unexpected symlink in canonical skill: references/linked.md\n' | diff - "$TMPDIR/skill-links.err"
       test -L "$fixture/references/linked.md"
       echo 'PASS canonical skill rejects a live resource symlink'
+
+      # Compare the manifest against the realized package, including its license.
+      python -c 'import sys; from pathlib import Path; root = Path(sys.argv[1]); license = root / "LICENSE"; assert license.is_file() and not license.is_symlink(); assert all(p.is_dir() for p in root.iterdir() if p != license); assert sorted(p.name for p in root.iterdir() if p != license) == sys.argv[2:]' \
+        ${functionalDesign} ${lib.escapeShellArgs (lib.sort builtins.lessThan functionalDesignNames)}
       ${lib.concatMapStringsSep "\n" (name: ''
           ${lib.optionalString (lib.elem name googleSkills) ''
             python ${./skill-resources.py} ${source name}
@@ -531,6 +538,9 @@ in
           done
           mkdir "$TMPDIR/isolated-${name}"
           cp -RL ${noClients.home-files}/${catalogRoot}/${name} "$TMPDIR/isolated-${name}/${name}"
+          ${lib.optionalString (lib.elem name functionalDesignNames) ''
+            diff -r ${source name} "$TMPDIR/isolated-${name}/${name}"
+          ''}
           ${lib.optionalString (lib.elem name localNames) ''
             python ${./portable-folder.py} "$TMPDIR/isolated-${name}/${name}"
           ''}

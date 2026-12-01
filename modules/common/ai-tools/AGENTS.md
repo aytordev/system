@@ -1,8 +1,8 @@
 # Local AI Knowledge
 
-This subtree owns the fifty-eight-entry catalog, fifty-five authored skill packages,
-and standalone recipes for the intact Impeccable skill and two GoogleChrome
-packaged adaptations.
+This subtree owns the 100-entry skill catalog, fifty-four authored skill folders,
+and publication of intact Impeccable, two packaged GoogleChrome skills, and
+Yutna's portable Functional Design set.
 The official native Gentle AI installer owns Pi's workflow. See
 [README.md](README.md) for ownership and operator onboarding.
 
@@ -21,6 +21,9 @@ The official native Gentle AI installer owns Pi's workflow. See
 - `upstream/modern-web-guidance/` owns the pinned offline CLI and the minimal
   content adaptations. Retain the license and notices in each skill, never ship
   package-manager workflows or CSP bypass instructions, and keep telemetry off.
+- Functional Design preparation owns its source pin and portability changes.
+  The catalog imports its names manifest, not its pin or build recipe. Its
+  publication must not write consumer `AGENTS.md` files.
 - Derive publication from the catalog, not a second name/source list. Manual
   updates only: no tracking branch, automatic synchronizer, or runtime registry.
 - `ai-skills.nix` is the shared Home Manager distributor, imported explicitly by
@@ -28,9 +31,10 @@ The official native Gentle AI installer owns Pi's workflow. See
   module imports; retain `aytordev.programs.terminal.tools.ai-skills` for now.
 - `scripts/prepare-pi-skills.sh` is an explicit operator step, not an activation hook.
 - Preserve authored `SKILL.md` identities and matching `metadata.json` in the
-  fifty-five local folders. Upstream `impeccable` comes from
+  fifty-four local folders. Upstream `impeccable` comes from
   `${pkgs.aytordev.impeccable-skills}/share/impeccable`; do not impose local
-  metadata, rewrite upstream files, or vendor its payload here.
+  metadata, rewrite upstream files, or vendor its payload here. Functional Design
+  likewise retains its packaged layout, not the authored metadata contract.
 - Export the neutral collection at `$XDG_DATA_HOME/aytordev/skills` whenever
   `ai-skills` is enabled. Publish the managed skill directories recursively as file links
   for the enabled Pi client; never own its profile or whole skills root.
@@ -77,7 +81,6 @@ The official native Gentle AI installer owns Pi's workflow. See
 | finding-seams | introduces seams so untestable dependencies become controllable |
 | folder-structure | deprecation alias that delegates the retired convention and stops when alone |
 | front-end-testing | Browser-observable claims, harness choice, and evidence boundaries |
-| functional | Immutable domain data, pure-function boundaries, composition, and error values |
 | graph-engineering | graph-derived parallel skill application and impact analysis |
 | hexagonal-architecture | ports and adapters, wiring, testing boundaries, anti-patterns |
 | impeccable | Packaged upstream design skill with complete references, scripts, and pinned sibling engine |
@@ -113,10 +116,11 @@ The official native Gentle AI installer owns Pi's workflow. See
 | wtf | plain-language explanation of unfamiliar code or terms |
 | xstate | statechart modelling before code, actors, and diagrams |
 
-Fifty-five rows are authored locally: `dotfiles-coder` and `nix` are `local`;
-the other fifty-three are `adapted`. `impeccable` is the intact `upstream`
-package, and both GoogleChrome skills are `packaged-adaptation`. The fifty
-`citypaul` adaptations record the exact upstream revision
+Fifty-four rows are authored locally: `dotfiles-coder` and `nix` are `local`;
+the other fifty-two are `adapted`. `impeccable` is intact `upstream` content.
+Both GoogleChrome skills are `packaged-adaptation` entries, as is each name in
+the [Functional Design manifest](upstream/functional-design/names.nix).
+The forty-nine `citypaul` adaptations record the exact upstream revision
 their bytes came from; the `historical-comparison` ones keep unknown import
 revisions null.
 Licences are per package, not per repository. Nine adaptations carry nested MIT
@@ -128,6 +132,6 @@ notices from their own authors — `acceptance-review`, `reduce-system-complexit
 Guidelines. Each notice is reproduced verbatim, with its attribution and pinned
 upstream revision, in that package's provenance.
 Local metadata/dependency checks inspect only `skills/`; publication checks
-cover all fifty-eight.
+cover the complete collection.
 
 `dotfiles-coder/rules/patterns-module.md` remains the canonical module template.

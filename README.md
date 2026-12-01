@@ -73,8 +73,9 @@ sudo nixos-rebuild switch --flake .#<hostname>
   overlays.
 - **Project templates**: `nix flake init -t .#node`.
 - **AI tooling**: Nix-owned Pi/Gentle AI/Engram executables, native upstream
-  Pi onboarding, fifty-five authored skills, and unmodified upstream Impeccable with
-  its pinned engine. See the
+  Pi onboarding, authored skills, the portable Yutna Functional Design set,
+  packaged GoogleChrome guidance, and unmodified upstream Impeccable with its
+  pinned engine. See the
   [ownership and adoption guide](modules/common/ai-tools/README.md).
 - **Database tooling**: the `databases` suite (work home `civislend` only)
   installs official SQL/NoSQL CLI clients for automation (PostgreSQL

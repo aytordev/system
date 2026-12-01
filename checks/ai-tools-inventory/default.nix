@@ -7,9 +7,10 @@
   entries = builtins.readDir (root + "/skills");
   names = builtins.attrNames entries;
   # Only authored folders carry our metadata contract; upstream is packaged.
-  expected = ["acceptance-review" "api-design" "aytordev-pen-ops" "bff-design" "bff-entry-points" "characterisation-tests" "ci-debugging" "cli-design" "codebase-design" "debugging" "diagrams" "domain-driven-design" "dotfiles-coder" "double-check" "evaluate-existing-solutions" "event-sourcing" "expectations" "find-gaps" "find-skills" "finding-seams" "folder-structure" "front-end-testing" "functional" "graph-engineering" "hexagonal-architecture" "improve-codebase-architecture" "mutation-testing" "nix" "observability" "panel-review" "planning" "production-parity-skill-builder" "react-performance" "react-testing" "reduce-system-complexity" "refactoring" "render-code-shape" "secure-oauth-oidc" "skill-creator" "skill-registry" "specification" "stack-pull-requests" "story-splitting" "storyboard" "structure-codebase" "tdd" "teach-me" "technical-writing" "test-design-reviewer" "testing" "twelve-factor" "typescript-strict" "ubiquitous-language" "wtf" "xstate"];
+  expected = ["acceptance-review" "api-design" "aytordev-pen-ops" "bff-design" "bff-entry-points" "characterisation-tests" "ci-debugging" "cli-design" "codebase-design" "debugging" "diagrams" "domain-driven-design" "dotfiles-coder" "double-check" "evaluate-existing-solutions" "event-sourcing" "expectations" "find-gaps" "find-skills" "finding-seams" "folder-structure" "front-end-testing" "graph-engineering" "hexagonal-architecture" "improve-codebase-architecture" "mutation-testing" "nix" "observability" "panel-review" "planning" "production-parity-skill-builder" "react-performance" "react-testing" "reduce-system-complexity" "refactoring" "render-code-shape" "secure-oauth-oidc" "skill-creator" "skill-registry" "specification" "stack-pull-requests" "story-splitting" "storyboard" "structure-codebase" "tdd" "teach-me" "technical-writing" "test-design-reviewer" "testing" "twelve-factor" "typescript-strict" "ubiquitous-language" "wtf" "xstate"];
   googleSkills = ["chrome-extensions" "modern-web-guidance"];
-  published = lib.sort builtins.lessThan (expected ++ ["impeccable"] ++ googleSkills);
+  functionalDesignNames = import (root + "/upstream/functional-design/names.nix");
+  published = lib.sort builtins.lessThan (expected ++ ["impeccable"] ++ googleSkills ++ functionalDesignNames);
   catalog = import (root + "/catalog.nix");
   expectedKinds = {
     aytordev-pen-ops = "adapted";
@@ -17,7 +18,6 @@
     ci-debugging = "adapted";
     dotfiles-coder = "local";
     expectations = "adapted";
-    functional = "adapted";
     impeccable = "upstream";
     chrome-extensions = "packaged-adaptation";
     modern-web-guidance = "packaged-adaptation";
@@ -113,16 +113,6 @@
       };
       originalImportRevision = "618665cb465edbead0b83befd9e96839a58b4dbe";
       lastSyncRevision = "618665cb465edbead0b83befd9e96839a58b4dbe";
-    };
-    functional = {
-      repository = "https://github.com/citypaul/.dotfiles";
-      path = "claude/.claude/skills/functional/SKILL.md";
-      baseline = {
-        role = "import-baseline";
-        revision = "fd017e2008465b8ba4d95a0312c112150c836116";
-      };
-      originalImportRevision = "fd017e2008465b8ba4d95a0312c112150c836116";
-      lastSyncRevision = "fd017e2008465b8ba4d95a0312c112150c836116";
     };
     refactoring = {
       repository = "https://github.com/citypaul/.dotfiles";
@@ -623,10 +613,15 @@
         then ["engine" "dependencies"]
         else if lib.elem name googleSkills
         then ["release"] ++ lib.optional (name == "modern-web-guidance") "runtimePackage"
-        else ["origin"]
+        else lib.optional (!(lib.elem name functionalDesignNames)) "origin"
       ))
     entry
-    && entry.kind == expectedKinds.${name}
+    && entry.kind
+    == (
+      if lib.elem name functionalDesignNames
+      then "packaged-adaptation"
+      else expectedKinds.${name}
+    )
     && entry.tracking == null
     && builtins.isPath entry.provenance
     && builtins.pathExists entry.provenance
@@ -664,6 +659,15 @@
           url = "https://registry.npmjs.org/modern-web-guidance/-/modern-web-guidance-1.0.2.tgz";
           hash = "sha512-ksFBCdzMl5xxf7wuF7XQbudQ6El1e2VrO0WzcH/U29NYGNzu0EZjtojkfwzFBSnmenDyl7QIwPCgYvfEmZHr+w==";
         }
+      else if lib.elem name functionalDesignNames
+      then
+        entry.source
+        == {
+          package = "functional-design-skills";
+          subdir = "share/functional-design-skills/${name}";
+        }
+        && entry.update == "manual-pinned"
+        && entry.provenance == root + "/README.md"
       else
         keysAre ["path"] entry.source
         && entry.origin == expectedOrigins.${name}
@@ -684,7 +688,7 @@
   rows = lib.filter (line: lib.hasPrefix "| " line && !(lib.hasPrefix "| Name " line)) (lib.splitString "\n" doc);
   documented = map (row: lib.trim (builtins.elemAt (lib.splitString "|" row) 1)) rows;
 in
-  assert lib.assertMsg (builtins.pathExists (root + "/catalog.nix")) "AI skill ownership requires a pure fifty-eight-entry catalog";
+  assert lib.assertMsg (functionalDesignNames != [] && published == lib.unique published && !(lib.elem "functional" published)) "Packaged functional design skills must be distinct and replace the retired functional skill";
   assert lib.assertMsg (catalogShape catalog) "AI skill catalog must publish both pinned GoogleChrome skills and preserve ownership, payload locations, and pure-data shape";
   # Triangulation: reject plausible ownership/metadata mistakes, not just omissions.
   assert lib.assertMsg (lib.all (value: !(catalogShape value)) [
@@ -700,8 +704,8 @@ in
     (catalog // {nix = catalog.nix // {origin = catalog.skill-creator.origin;};})
     (catalog // {impeccable = catalog.impeccable // {source = catalog.impeccable.source // {payloadPath = "skills/impeccable";};};})
   ]) "Catalog shape must reject invalid ownership fixtures";
-  assert lib.assertMsg (names == expected) "Expected exactly fifty-five authored skill packages";
-  assert lib.assertMsg (lib.sort builtins.lessThan documented == published) "Expected fifty-five authored skills and three packaged skills in the documented inventory";
+  assert lib.assertMsg (names == expected) "Authored skill folders must match the independent inventory; functional is retired";
+  assert lib.assertMsg (lib.sort builtins.lessThan documented == lib.sort builtins.lessThan (expected ++ ["impeccable"] ++ googleSkills)) "Documented skill rows must match the authored inventory, Impeccable, and both GoogleChrome skills";
   assert lib.all (path: !(builtins.pathExists (root + "/${path}"))) ["default.nix" "agents.nix" "commands.nix" "roles.nix" "registry.nix" "base.md"];
     pkgs.runCommand "ai-tools-inventory-check" {} ''
       touch "$out"

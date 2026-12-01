@@ -36,6 +36,10 @@ token:
 | `functional` | Mutation, impure functions, nested conditionals, loops vs array methods |
 | `testing` | Behavior-vs-implementation tests, factories vs `let`/`beforeEach`, public-interface testing at the right layer |
 
+The `functional` lens is a concern identifier, not a skill to load. Use its
+focus as the brief; consult the Functional Design set for relevant guidance if
+available.
+
 For non-TS projects, keep `testing` and pick language-appropriate
 replacements, or rely on conditional lenses.
 

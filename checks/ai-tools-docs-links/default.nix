@@ -22,7 +22,6 @@
     (aiTools + "/skills/dotfiles-coder")
     (aiTools + "/skills/skill-registry")
     (aiTools + "/skills/aytordev-pen-ops")
-    (aiTools + "/skills/functional")
     (aiTools + "/skills/typescript-strict")
     (aiTools + "/skills/ci-debugging")
     (aiTools + "/skills/expectations")
