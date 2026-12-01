@@ -1,0 +1,54 @@
+diff --git a/plugin/skills/functional-design/SKILL.md b/plugin/skills/functional-design/SKILL.md
+--- a/plugin/skills/functional-design/SKILL.md
++++ b/plugin/skills/functional-design/SKILL.md
+@@ -261,9 +261,9 @@
+ - [working-alone.md](references/working-alone.md) is what to do where a
+   step asks for an expert, a reviewer, or an owner and there is none to
+   ask.
+-- [project-setup.md](references/project-setup.md) is a block for a
+-  project's `CLAUDE.md` that states what outranks what and when the
+-  pack applies to work, not only to questions.
++- [project-setup.md](references/project-setup.md) suggests a block for
++  the consumer project's `AGENTS.md` that states what outranks what
++  and when the pack applies to work, not only to questions.
+ - [essential-and-accidental.md](../functional-diagnosing-complexity/references/essential-and-accidental.md)
+   is the test that finds candidates for removal before any refactor: did
+   we add this complexity, or is it in the problem?
+diff --git a/plugin/skills/functional-design/references/project-setup.md b/plugin/skills/functional-design/references/project-setup.md
+--- a/plugin/skills/functional-design/references/project-setup.md
++++ b/plugin/skills/functional-design/references/project-setup.md
+@@ -4,9 +4,15 @@
+ outranks what, and an agent with no stated precedence will read a
+ deliberate convention as a defect. It also does not tell the agent to
+ reach for the pack when it is asked to do work rather than answer a
+-question. A short block in the project's `CLAUDE.md` does both.
++question. A short block in the consumer project's `AGENTS.md` does both.
+ 
+-Paste this into the project's `CLAUDE.md`, with the last line naming the
++Use your host's skill discovery with the sibling directories kept
++together. If discovery is unavailable, open `functional-design/SKILL.md`
++in the collection and follow its relative links. Installing the pack
++does not create or update any project instructions.
++
++Propose this block for the consumer project's `AGENTS.md`. Apply it only
++with the project owner's approval, using the last line to name the
+ language pack that matches the project:
+ 
+ ```markdown
+diff --git a/plugin/skills/functional-design/references/working-alone.md b/plugin/skills/functional-design/references/working-alone.md
+--- a/plugin/skills/functional-design/references/working-alone.md
++++ b/plugin/skills/functional-design/references/working-alone.md
+@@ -25,9 +25,10 @@
+ Where the step is "show it to someone who has not seen it", the point is
+ a reading without context. Give a reader that has none only the thing to
+ be judged: the name and its signature, the diff, the module's header and
+-exported names. Then ask what it does. A subagent started without the
+-conversation is such a reader. You are not, and re-reading later does
+-not make you one: you cannot forget what you have just read.
++exported names. Then ask what it does. If available, a person or a
++separate agent session given only that material can do this. You are not
++a fresh reader, and re-reading later does not make you one: you cannot
++forget what you have just read.
+ 
+ ## 4. Say it was not done
+ 
