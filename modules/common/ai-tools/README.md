@@ -1,20 +1,20 @@
 # AI Tools: Native Gentle AI and Published Skills
 
-Nix installs Pi, the official public Gentle AI CLI **5.0.0**, Engram
+Nix installs Pi, the official public Gentle AI CLI **5.3.0**, Engram
 **3.7.2**, the GGA review CLI **2.10.1**, and Node/npm. The official native
 installer owns the Pi profile, Shell package, private engine, extensions, and
 workflow. Building this flake does **not** install Shell or validate its live
 runtime/data compatibility.
 
-The matching upgrade target is [Gentle Shell **5.0.0**](https://github.com/Gentleman-Programming/gentle-shell/releases/tag/v5.0.0),
-which ships the private Gentle AI **5.0.0** runtime. This is a target, not a
+The matching upgrade target is [Gentle Shell **5.3.0**](https://github.com/Gentleman-Programming/gentle-shell/releases/tag/v5.3.0),
+which ships the private Gentle AI **5.3.0** runtime. This is a target, not a
 claim about the installed profile. The operator pins Shell with upstream's
-`pi install npm:gentle-pi@5.0.0`; the version lives in `~/.pi/agent/settings.json`,
+`pi install npm:gentle-pi@5.3.0`; the version lives in `~/.pi/agent/settings.json`,
 not in this flake. `pi update` skips versioned npm specs, and the banner-filter
-merge matches the bare or pinned source and preserves the pin. Upstream tested
-Shell 5.0.0 with Pi **1.6.0**; its npm manifest declares Pi **≥1.2.0** and Node
+merge matches the bare or pinned source and preserves the pin. The flake selects Pi **1.8.0** from its locked `nixos-unstable`;
+Shell’s npm manifest declares Pi **≥1.2.0** and Node
 **`^22.19.0 || >=23.6.0`**. After installing, approve the version-keyed script
-with `npm install-scripts approve gentle-pi@5.0.0` (postinstall provisions the
+with `npm install-scripts approve gentle-pi@5.3.0` (postinstall provisions the
 private engine), restart Pi, then run `gentle-ai sync`.
 
 The Engram pair is unchanged: core **3.7.2** with the **`gentle-engram@0.8.0`**
@@ -58,12 +58,29 @@ bundle stays at **1.6.0** with updated routing and orchestration assets. The
 and native STATUS returns `v9`; refresh capability discovery rather than assuming
 the old feature set still applies.
 
-A versioned Shell pin does not survive on its own. Any `gentle-ai install` — including a
+Shell 5.3.0 and its package-local engine use provider contract **1.7.0**.
+The upgrade migrates the former background-subagent default from off to on
+once. Check the effective setting before delegating work.
+
+**Before changing a live profile:** close other Pi sessions and record the
+current Pi, public CLI, exact Shell package and private engine versions. Keep
+a private, permission-restricted backup of the affected native profile and
+configuration, preserving symlinks and permissions. Verify that it can be
+restored to an isolated directory; do not copy credentials into this repo.
+Rehearse the pinned installation in an isolated profile before touching the
+original. Check startup, loaded extensions, the Shell pin, the package-local
+engine version, and a read-only Engram health check. Keep the prior Darwin
+generation and verified profile backup together for rollback; reverting Nix
+alone does not revert a native npm installation. No database migration or
+`engram setup pi` is required for this unchanged Engram pair.
+
+A versioned Shell pin does not survive on its own. By default, a `gentle-ai install` — including a
 narrow `--component persona` run — re-registers the agent's npm packages and
 writes the entry as the bare `npm:gentle-pi`, dropping the `@<version>` that
 keeps `pi update` from moving it. `--dry-run` does not warn: it reports
 `Components order: persona` and `Auto-added dependencies: none` even when the
-package entry is rewritten. Re-run `pi install npm:gentle-pi@<version>` after any
+package entry is rewritten. In 5.3.0, use `--pi-exclude-package npm:gentle-pi`
+when an install should leave the Shell package untouched. Otherwise re-run `pi install npm:gentle-pi@<version>` after any
 `gentle-ai install`; that restores the pin, keeps the banner filter, and `sync`
 then leaves it alone.
 
