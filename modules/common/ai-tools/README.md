@@ -13,9 +13,17 @@ claim about the installed profile. The operator pins Shell with upstream's
 not in this flake. `pi update` skips versioned npm specs, and the banner-filter
 merge matches the bare or pinned source and preserves the pin. The flake selects Pi **1.8.0** from its locked `nixos-unstable`;
 Shell’s npm manifest declares Pi **≥1.2.0** and Node
-**`^22.19.0 || >=23.6.0`**. After installing, approve the version-keyed script
-with `npm install-scripts approve gentle-pi@5.3.0` (postinstall provisions the
-private engine), restart Pi, then run `gentle-ai sync`.
+**`^22.19.0 || >=23.6.0`**. After installing, work in the **confirmed target
+Pi profile's `npm/` directory**, not the project checkout. Verify that `npm prefix`
+resolves to that directory, and that its lockfile resolves `gentle-pi` to the
+expected 5.3.0 registry artifact. Run `npm install-scripts approve gentle-pi@5.3.0`
+there and inspect the resulting `allowScripts` entry. Stop if npm approved only
+the package name rather than the pinned artifact. Approval alone does not run
+postinstall. If the private engine has not been provisioned, run
+`npm rebuild gentle-pi@5.3.0` from the same directory. Check
+`./node_modules/gentle-pi/.gentle-ai/v5.3.0/gentle-ai version` before restarting
+Pi and running `gentle-ai sync`; a successful version check on `PATH` is not a
+check of the private engine.
 
 The Engram pair is unchanged: core **3.7.2** with the **`gentle-engram@0.8.0`**
 companion, installed through the core's own `engram setup pi`. Engram validates
