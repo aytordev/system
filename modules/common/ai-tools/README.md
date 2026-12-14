@@ -114,8 +114,8 @@ surface (local skills, `models.json`, the startup header, Engram).
 | --- | --- |
 | Nix capabilities | Pi, public `gentle-ai`, Engram, Node/npm, runtime environment, and Pi's palette-generated `themes/aytordev.json`; activation seeds only an absent `theme` key |
 | Official `gentle-ai install --agent pi` | Native Pi profile, Shell package and private engine, extensions/workflow |
-| This `ai-tools/` subtree | Skill ownership catalog, fifty-five authored sources, private upstream preparation recipes, and publication |
-| `packages/{impeccable-engine,impeccable-skills,modern-web-guidance}/package.nix` | Direct-import adapters for existing package discovery; no pins or recipe bodies |
+| This `ai-tools/` subtree | Skill ownership catalog, fifty-four authored sources, private upstream preparation recipes, and publication |
+| `packages/{functional-design-skills,impeccable-engine,impeccable-skills,modern-web-guidance}/package.nix` | Direct-import adapters for existing package discovery; no pins or recipe bodies |
 | `ai-skills` capability | Catalog-derived neutral collection, recursive Pi file publication, and the declared guidance CLI dependency for Pi |
 
 The development suite enables these capabilities with overridable defaults.
@@ -134,7 +134,7 @@ remain upstream-owned. This replacement does not migrate Engram data.
 
 ## Skill ownership and updates
 
-[`catalog.nix`](catalog.nix) is the fifty-eight-entry, pure-data ownership inventory.
+[`catalog.nix`](catalog.nix) is the pure-data ownership inventory.
 It records source locations, kind, manual update policy, structured origins,
 provenance pointers, and the packaged skill releases and runtime dependencies. It is not a module, runtime
 registry, updater, or discovery mechanism. `ai-skills.nix` derives publication
@@ -143,13 +143,14 @@ names and sources from it; the existing namespace, paths, and guards do not chan
 | Kind | Skills | Maintenance |
 | --- | --- | --- |
 | `local` | `dotfiles-coder`, `nix` | Edit local content manually; frontmatter and `metadata.json` remain canonical |
-| `adapted` | `acceptance-review`, `api-design`, `aytordev-pen-ops`, `bff-design`, `bff-entry-points`, `characterisation-tests`, `ci-debugging`, `cli-design`, `codebase-design`, `debugging`, `diagrams`, `domain-driven-design`, `double-check`, `evaluate-existing-solutions`, `event-sourcing`, `expectations`, `find-gaps`, `find-skills`, `finding-seams`, `folder-structure`, `front-end-testing`, `functional`, `graph-engineering`, `hexagonal-architecture`, `improve-codebase-architecture`, `mutation-testing`, `observability`, `panel-review`, `planning`, `production-parity-skill-builder`, `react-performance`, `react-testing`, `reduce-system-complexity`, `refactoring`, `render-code-shape`, `secure-oauth-oidc`, `skill-creator`, `skill-registry`, `specification`, `stack-pull-requests`, `story-splitting`, `storyboard`, `structure-codebase`, `tdd`, `teach-me`, `technical-writing`, `test-design-reviewer`, `testing`, `twelve-factor`, `typescript-strict`, `ubiquitous-language`, `wtf`, `xstate` | Review upstream evidence manually and retain deliberate local contracts |
+| `adapted` | `acceptance-review`, `api-design`, `aytordev-pen-ops`, `bff-design`, `bff-entry-points`, `characterisation-tests`, `ci-debugging`, `cli-design`, `codebase-design`, `debugging`, `diagrams`, `domain-driven-design`, `double-check`, `evaluate-existing-solutions`, `event-sourcing`, `expectations`, `find-gaps`, `find-skills`, `finding-seams`, `folder-structure`, `front-end-testing`, `graph-engineering`, `hexagonal-architecture`, `improve-codebase-architecture`, `mutation-testing`, `observability`, `panel-review`, `planning`, `production-parity-skill-builder`, `react-performance`, `react-testing`, `reduce-system-complexity`, `refactoring`, `render-code-shape`, `secure-oauth-oidc`, `skill-creator`, `skill-registry`, `specification`, `stack-pull-requests`, `story-splitting`, `storyboard`, `structure-codebase`, `tdd`, `teach-me`, `technical-writing`, `test-design-reviewer`, `testing`, `twelve-factor`, `typescript-strict`, `ubiquitous-language`, `wtf`, `xstate` | Review upstream evidence manually and retain deliberate local contracts |
 | `upstream` | `impeccable` | Update catalog pins/hashes manually as a coherent skill-and-engine pair; preserve upstream bytes |
 | `packaged-adaptation` | `chrome-extensions`, `modern-web-guidance` | Update the shared GoogleChrome pin manually and recheck the offline and safety adaptations |
+| `packaged-adaptation` | [Yutna’s Functional Design set](upstream/functional-design/names.nix) | Update the package-owned pin and portability changes together; verify the entire payload |
 
 Adapted entries expose `origin.repository`, the upstream content `path`, and
 `baseline.{role,revision}`. Their `originalImportRevision` and `lastSyncRevision`
-are explicitly null where unknown; the fifty `import-baseline` entries record the
+are explicitly null where unknown; the forty-nine `import-baseline` entries record the
 exact revision their bytes were
 authored from, because that revision is known rather than inferred. Local entries
 have `origin = null`: no external update source, including Nix's independently
@@ -167,8 +168,7 @@ Detailed provenance stays in its existing documents, not a second prose ledger.
 Pen's [provenance notice](skills/aytordev-pen-ops/references/provenance.md) records
 its concept-level adaptation and MIT notice. Every skill adapted from
 `citypaul/.dotfiles` bundles its own notice with the imported revision, for
-example the [functional](skills/functional/references/provenance.md) and
-[ci-debugging](skills/ci-debugging/references/provenance.md) ones. The
+example [ci-debugging](skills/ci-debugging/references/provenance.md). The
 [Nix skill](skills/nix/SKILL.md)
 records independent local implementation with behavior-level inspiration, not
 an imported upstream skill. The creator/registry
@@ -192,7 +192,7 @@ independent expectations; see the
 
 ## Published skills
 
-Fifty-five authored sources (two local, fifty-three adapted) remain under
+Fifty-four authored sources (two local, fifty-two adapted) remain under `skills/`:
 
 - `acceptance-review` — read-only review of a change against its acceptance contract.
 - `api-design` — HTTP API contracts: compatibility, errors, idempotency, quotas
@@ -216,7 +216,6 @@ Fifty-five authored sources (two local, fifty-three adapted) remain under
 - `finding-seams` — introduces seams so untestable dependencies become controllable
 - `folder-structure` — deprecation alias that delegates the retired convention and stops when alone
 - `front-end-testing` — browser-observable claims, harness choice, evidence boundaries.
-- `functional` — immutable domain data, pure-function boundaries, composition,
 - `graph-engineering` — graph-derived parallel skill application and impact analysis
 - `hexagonal-architecture` — ports and adapters, wiring, testing boundaries, anti-patterns
 - `improve-codebase-architecture` — ranks where architecture investment pays off
@@ -289,15 +288,35 @@ The extensions skill retains the Manifest V3 references and recommends strict
 CSP, isolation, and validated messages instead of executing untrusted code.
 See the [release and adaptation provenance](upstream/modern-web-guidance/PROVENANCE.md).
 
+### Functional Design: project adoption
+
+Yutna's complete [Functional Design set](upstream/functional-design/names.nix)
+replaces the single adapted `functional` skill. Each sibling is published under
+its own name from
+`${pkgs.aytordev.functional-design-skills}/share/functional-design-skills/<skill>/`.
+The package owns the upstream pin and adapts host-specific operating
+instructions while retaining the skill folders, references, and license.
+No local `metadata.json` is required. See the
+[package guide](../../../packages/README.md#functional-design-portable-skill-set)
+for standalone use.
+
+Choose a skill by reading its `SKILL.md` in the collection below. To adopt a
+project convention, use the relevant skill to propose changes to the consumer
+repository's own `AGENTS.md`. Review the proposal and apply it only with the
+project owner's approval. Neither installation nor Home Manager activation
+creates or updates consumer instructions.
+
+### Publication paths
+
 | Publication | Path | Enabled when |
 | --- | --- | --- |
 | Neutral collection | `${config.xdg.dataHome}/aytordev/skills` (normally `~/.local/share/aytordev/skills`) | `ai-skills.enable`, even with Pi disabled |
 | Pi / Gentle Shell | `~/.pi/agent/skills/<name>` | `ai-skills.enable` and `pi.enable` |
 
-The neutral collection assembles links to the fifty-five authored folders and
-three packaged skills. Client publication is recursive: each skill directory stays
-real and its managed files are symlinks,
-matching Pi's native per-file layout. The client profile and whole skills root
+The neutral collection assembles links to all 100 skills: fifty-four authored
+folders, Impeccable, both GoogleChrome skills, and 43 Functional Design siblings.
+Client publication is recursive: each skill directory stays real and its managed
+files are symlinks, matching Pi's native per-file layout. The client profile and whole skills root
 remain writable for native owners; additional native files survive. Source edits
 reach these linked locations on Nix activation; client reload behavior is native.
 `~/.agents/skills` is not a local publication target: upstream compatibility
@@ -318,7 +337,7 @@ The local registry writes only on explicit request: `file` mode uses
 `.ai-local/skill-registry.md`, and `engram` mode uses topic
 `aytordev/local-skill-registry`. It never writes Shell's generated
 `.atl/skill-registry.md`, injects prompts, or schedules refreshes. Its scanner
-reads full `SKILL.md` frontmatter and follows links; upstream Impeccable needs no
+reads full `SKILL.md` frontmatter and follows links; the packaged skills need no
 `metadata.json` or registry adapter. Native Pi likewise discovers the entry point.
 
 ## Other clients: Pen manual import
@@ -366,13 +385,15 @@ the engine for the package's target platform, not a universal binary.
 
 These are operator instructions; repository verification does not execute them.
 
-**Already using per-file skill links?** The Impeccable replacement needs no
-preparation script or native reinstall. On the next reviewed activation, Home
-Manager removes unchanged managed links for the two retired skills and publishes
-Impeccable. Native additions and foreign replacements remain untouched; a
-foreign `SKILL.md` can therefore keep a retired name discoverable. Inspect those
-files yourself rather than deleting their folders. Historical whole-root
-migration instructions below still apply only to the older layout.
+**Already using per-file skill links?** The Functional Design replacement needs
+no preparation script or native reinstall. On the next reviewed activation,
+Home Manager removes old managed links for `functional`, updates the neutral
+collection, and publishes the new siblings. As with the prior Impeccable
+replacement, native additions and foreign replacements remain untouched; a
+foreign `SKILL.md` can therefore keep a retired name discoverable. Review
+manually imported copies in other clients separately. Inspect foreign files
+rather than deleting their folders. The whole-root migration below applies
+only to the older layout.
 
 1. **Before activation or onboarding, make consistent backups of both Pi and
    Engram.** Stop all Engram writers: Pi and other clients, MCP children,
@@ -436,7 +457,7 @@ projections, and isolated dereferenced copies with resolvable support. It also
 regresses the pinned public CLI's exact `version` output by running the real
 binary offline under isolated HOME/XDG with the self-update guard, expecting
 no native onboarding profile. Retained
-AI checks cover the independent fifty-eight-entry ownership/shape contract (including
+AI checks cover the independent ownership/shape contract (including
 invalid catalog fixtures), authored-only dependencies/metadata, and documentation
 links. `checks/impeccable` verifies thin adapters, standalone recipe arguments,
 adapter/private package identity parity on both platforms, upstream byte fidelity,
@@ -450,10 +471,10 @@ coverage using a surviving themed app's managed theme directory (Yazi flavors).
 `checks/ai-skills-transition` executes the exact preparation script followed by
 the pinned HM collision/link fragments over the synthetic old Pi layout, with
 and without Darwin's `hm.old` backups. It also checks foreign-content and backup
-refusal. A separate nine-skill per-file fixture verifies removal of both
-retired publications with and without `hm.old`, preserving native files and
-foreign real-file/symlink replacements. Native profile and memory migration
-remain operator actions.
+refusal. A separate per-file fixture verifies retirement of `functional` and
+the two earlier design skills with and without `hm.old`, preserving native
+files, foreign real-file/symlink replacements, and a sample consumer
+`AGENTS.md`. Native profile and memory migration remain operator actions.
 
 The eleven records under `docs/ai-tools/` describe the retired local dual-client
 workflow. They remain historical evidence, not current onboarding instructions.

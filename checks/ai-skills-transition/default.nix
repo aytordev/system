@@ -5,13 +5,12 @@
   pkgs,
   ...
 }: let
-  names = [
+  retainedNames = [
     "aytordev-pen-ops"
     "characterisation-tests"
     "ci-debugging"
     "dotfiles-coder"
     "expectations"
-    "functional"
     "impeccable"
     "mutation-testing"
     "nix"
@@ -64,6 +63,7 @@
     "storyboard"
   ];
   currentNames = names ++ ["chrome-extensions" "modern-web-guidance"];
+  names = retainedNames ++ (import ../../modules/common/ai-tools/upstream/functional-design/names.nix);
   # Historical source requirements stay fixed if publication expands later.
   oldNames = ["dotfiles-coder" "nix" "skill-creator" "skill-registry"];
   oldSkills = pkgs.runCommand "old-skills-shape-fixture" {} ''
@@ -105,9 +105,9 @@
       ai-skills.enable = true;
     };
   };
-  # Separate fixture for the later twelve-skill per-file publication. Do not
-  # change the historical four-skill whole-root migration above.
-  retiredNames = ["aytordev-design-system" "aytordev-interface-design"];
+  # Synthetic per-file generations exercise retired links without reading any
+  # of the retired source folders. The older whole-root fixture stays fixed.
+  retiredNames = ["aytordev-design-system" "aytordev-interface-design" "functional"];
   retiredSkills = pkgs.runCommand "retired-design-skills-fixture" {} ''
     for name in ${lib.escapeShellArgs retiredNames}; do
       mkdir -p "$out/$name/references"
@@ -117,7 +117,7 @@
     done
   '';
   previous = mkHome {
-    home.file = lib.genAttrs (map (name: ".pi/agent/skills/${name}") (lib.filter (name: name != "impeccable") names ++ retiredNames)) (target: let
+    home.file = lib.genAttrs (map (name: ".pi/agent/skills/${name}") (lib.filter (name: name != "impeccable") retainedNames ++ retiredNames)) (target: let
       name = baseNameOf target;
     in {
       source =
@@ -303,6 +303,8 @@ in
             mkdir -p "$home/.pi/agent/skills/native-skill"
             printf 'native skill\n' > "$home/.pi/agent/skills/native-skill/SKILL.md"
             printf 'native settings\n' > "$home/.pi/agent/settings.json"
+            mkdir "$home/project"
+            printf 'consumer instructions\n' > "$home/project/AGENTS.md"
             printf 'native pen support\n' > "$home/.pi/agent/skills/aytordev-pen-ops/native.txt"
             for name in ${lib.escapeShellArgs retiredNames}; do
               directory="$home/.pi/agent/skills/$name"
@@ -325,11 +327,16 @@ in
             done
             for name in ${lib.escapeShellArgs retiredNames}; do
               directory="$home/.pi/agent/skills/$name"
-              test ! -e "$directory/metadata.json" && test ! -L "$directory/metadata.json"
-              test ! -e "$directory/references/guide.md" && test ! -L "$directory/references/guide.md"
+              test ! -e "$directory/metadata.json"
+              test ! -L "$directory/metadata.json"
+              test ! -e "$directory/references/guide.md"
+              test ! -L "$directory/references/guide.md"
               test "$(cat "$directory/keep.txt")" = 'native addition'
               case "$kind" in
-                managed) test ! -e "$directory/SKILL.md" && test ! -L "$directory/SKILL.md" ;;
+                managed)
+                  test ! -e "$directory/SKILL.md"
+                  test ! -L "$directory/SKILL.md"
+                  ;;
                 file) test ! -L "$directory/SKILL.md"; test "$(cat "$directory/SKILL.md")" = 'foreign skill' ;;
                 symlink)
                   test "$(readlink "$directory/SKILL.md")" = "$home/external-$name"
@@ -340,6 +347,9 @@ in
             test "$(cat "$home/.pi/agent/skills/native-skill/SKILL.md")" = 'native skill'
             test "$(cat "$home/.pi/agent/settings.json")" = 'native settings'
             test "$(cat "$home/.pi/agent/skills/aytordev-pen-ops/native.txt")" = 'native pen support'
+            test "$(cat "$home/project/AGENTS.md")" = 'consumer instructions'
+            test ! -e "$home/AGENTS.md"
+            test ! -L "$home/AGENTS.md"
             printf 'PASS per-file retirement preserves native files: backups=%s kind=%s\n' "$backups" "$kind"
           done
         done

@@ -15,21 +15,9 @@ no such helpers exist here. Metadata and publication checks validate delivery.
 
 ### Choose the scope
 
-Ordinary local maintenance updates one of fifty-five authored packages:
- `acceptance-review`, `api-design`, `aytordev-pen-ops`, `bff-design`,
-`bff-entry-points`, `characterisation-tests`, `ci-debugging`, `cli-design`,
-`codebase-design`, `debugging`, `diagrams`, `domain-driven-design`,
-`dotfiles-coder`, `double-check`, `evaluate-existing-solutions`,
-`event-sourcing`, `expectations`, `find-gaps`, `find-skills`, `finding-seams`,
-`folder-structure`, `front-end-testing`, `functional`, `graph-engineering`,
-`hexagonal-architecture`, `improve-codebase-architecture`, `mutation-testing`,
-`nix`, `observability`, `panel-review`, `planning`,
-`production-parity-skill-builder`, `react-performance`, `react-testing`,
-`reduce-system-complexity`, `refactoring`, `render-code-shape`,
-`secure-oauth-oidc`, `skill-creator`, `skill-registry`, `specification`,
-`stack-pull-requests`, `story-splitting`, `storyboard`, `structure-codebase`,
-`tdd`, `teach-me`, `technical-writing`, `test-design-reviewer`, `testing`,
-`twelve-factor`, `typescript-strict`, `ubiquitous-language`, `wtf`, `xstate`)
+Ordinary local maintenance updates one of the authored folders under `skills/`.
+The target repository's `modules/common/ai-tools/AGENTS.md` lists the current
+inventory.
 
 The packaged skill `impeccable` is unmodified upstream content from
 `pkgs.aytordev.impeccable-skills`, not an authored folder. Never add local
@@ -40,11 +28,14 @@ in `modules/common/ai-tools/catalog.nix`; private preparation recipes live under
 `packages/`. These paths are target-repository context, not bundled resources.
 
 The catalog classifies `dotfiles-coder` and `nix` as local, the other
-fifty-three authored skills as adapted, and Impeccable as upstream. GoogleChrome's
+fifty-two authored skills as adapted, and Impeccable as upstream. GoogleChrome's
 `modern-web-guidance` and `chrome-extensions` use `packaged-adaptation`: their
 source and licenses come from a pinned npm artifact, with local offline and
-safety adaptations applied by the standalone Nix recipe. Neither uses the
-authored metadata contract. Licences
+safety adaptations applied by the standalone Nix recipe. Functional Design
+siblings also use `packaged-adaptation`; the package owns its pin and complete
+payload, and the catalog imports its names manifest. Packaged skills do not use
+the authored metadata contract. Functional Design adoption must not automatically
+write a consumer project's `AGENTS.md`. Licences
 differ per package: nine adaptations carry their own nested MIT notices and
 `cli-design` is CC BY-SA 4.0. Maintain provenance in
 the linked evidence documents. Creator/registry historical comparison revisions

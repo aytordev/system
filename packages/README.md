@@ -9,6 +9,7 @@ platform by `flake/packages/default.nix`.
 | Package | Description | Platforms |
 | --- | --- | --- |
 | `engram` | Persistent memory MCP server for AI coding agents (Gentleman-Programming) | linux + darwin (x86_64/aarch64) |
+| `functional-design-skills` | Complete Yutna Functional Design skill set, adapted for portable use | linux + darwin |
 | `gga` | Provider-agnostic AI code review CLI (Gentleman-Programming, pure Bash, pinned to tag `v2.10.1`) | linux + darwin (x86_64/aarch64) |
 | `impeccable-engine` | Official Impeccable engine 0.1.6, byte-preserved release binary | aarch64-darwin + x86_64-linux |
 | `impeccable-skills` | Complete upstream Impeccable Pi skill 4.4.0 with sibling engine | aarch64-darwin + x86_64-linux |
@@ -16,6 +17,23 @@ platform by `flake/packages/default.nix`.
 | `luaposix` | Lua 5.5-compatible `luaposix` build (upstream rockspec upper bound patched) | per nixpkgs |
 | `pen-dev` | Pen canvas app (rebranded Pencil; dmg → `/Applications`) | aarch64-darwin only |
 | `sketchybar-app-font` | Ligature icon font + `icon_map.lua` for Sketchybar | per nixpkgs |
+
+## Functional Design: portable skill set
+
+`functional-design-skills/share/functional-design-skills/<skill>/` contains
+each sibling's `SKILL.md` and bundled support. The package owns a single
+upstream pin and the portability adaptations; the
+[names manifest](../modules/common/ai-tools/upstream/functional-design/names.nix)
+feeds the publication catalog. Do not copy the pin into the catalog or move
+these folders into the authored-skill tree.
+
+For standalone use, build `nix build .#functional-design-skills` and copy or
+import whole skill directories from the output using your client's native
+mechanism. The package does not configure a client or edit project files.
+Project adoption targets the consumer's own `AGENTS.md` and requires explicit
+approval. See the
+[publication and adoption guide](../modules/common/ai-tools/README.md#functional-design-project-adoption)
+for the managed paths and retirement of `functional`.
 
 ## Impeccable: faithful upstream bundle
 

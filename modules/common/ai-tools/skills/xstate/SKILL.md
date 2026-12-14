@@ -136,9 +136,9 @@ not checked, is an incomplete hand-off.
 - `references/typescript-and-migration.md` — `setup()` typing and the v4→v5 table.
 - `references/provenance.md` — upstream source, revision, and licence notice.
 
-Companion skills are optional here. Where a testing, component-testing,
-typescript-strict, functional, event-sourcing, structure-codebase, or
-diagrams skill is not installed, apply the rule directly: behaviour-driven
+Companion skills are optional. Without testing, component-testing,
+TypeScript, Functional Design, event-sourcing, structure-codebase, or
+diagram guidance, apply the rules directly: behaviour-driven
 tests through the public API with no module mocks, schema-parsed events at
 the door, immutable context, no domain event log in machine context,
 repository layer rules first, and committed diagrams validated and

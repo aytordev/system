@@ -49,5 +49,5 @@ output does not enforce either. Check the installed production logger and test
 through the operation that a failing sink neither changes the product outcome
 nor masks its original failure; use a narrow sink adapter if native behavior
 needs containment. For pinned-version API verification and runtime lifetime
-rules, use the repository's Effect runtime documentation; a `functional`
-companion skill carries that material where installed.
+rules, use the repository's Effect runtime documentation and the installed
+Effect version's API.
