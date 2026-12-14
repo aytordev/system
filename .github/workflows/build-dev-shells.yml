@@ -47,7 +47,7 @@ jobs:
           extra_nix_config: |
             system = ${{ matrix.system }}
       - name: Setup Cachix
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           name: anyrun
           extraPullNames: nix-community

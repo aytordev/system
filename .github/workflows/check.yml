@@ -28,7 +28,7 @@ jobs:
           extra_nix_config: |
             system = ${{ matrix.arch }}
             extra-platforms = ${{ matrix.arch }}
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18
         with:
           name: anyrun
           extraPullNames: nix-community
