@@ -9,7 +9,7 @@ S3. “Repositorio y preparar la actualización del perfil”. Provide bounded b
 ## Tasks
 T1 [x] S1 | CLI 5.3.0; four archive digests and Darwin version validated | 90095b94
 T2 [x] S2 | both nixpkgs nodes match #289; isolated Pi reports 1.8.0 | 72bc165f
-T3 S1–S3 | runbook b564fcc7 plus npm approval follow-up; live inventory denied, no native install or activation
+T3 [x] S1–S3 | runbook b564fcc7 and npm provisioning correction 2bc4b2bc | independently verified for repository preparation; live inventory denied, no native install or activation
 
 ## Log
 L1 Ahora subamos el upstream de gentle-ai, pi, engram y gentle-pi
