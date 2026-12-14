@@ -4,17 +4,17 @@
   fetchurl,
   ...
 }: let
-  version = "5.0.0";
+  version = "5.3.0";
 
-  # SHA-256 of each official v5.0.0 archive, checked against checksums.txt,
-  # GitHub's asset digest, and gentle-shell v5.0.0's tagged
+  # SHA-256 of each official v5.3.0 archive, checked against checksums.txt,
+  # GitHub's asset digest, and gentle-shell v5.3.0's tagged
   # scripts/gentle-ai-installer.mjs. fetchurl enforces the archive hash but
   # does not verify the release's minisign signature.
   hashes = {
-    x86_64-darwin = "sha256-tdqDM3xsIqVDDtXtYIsUPOEDMvllSKGxEaXgqDdQejY=";
-    aarch64-darwin = "sha256-i+cXHWeaS3da9LZOM+wsMZTh/YPNjZ+WDvodZSZ29uw=";
-    x86_64-linux = "sha256-9tyM/BbzCtEd/plgjKUGVxvh4lRQ6dSo2FFUVTcXaK8=";
-    aarch64-linux = "sha256-lAZwISRNYMwq0PYxOEMEjrTpXWExTByVDLNRWxr3500=";
+    x86_64-darwin = "sha256-CRJ9tKS98mErY/K2iYnI4+qs2B50x4enLyRcuyzThKs=";
+    aarch64-darwin = "sha256-Foz7W8glv445oy+PuPhd/bQF+iuFP56PsOvE7tTWf7s=";
+    x86_64-linux = "sha256-0X80CHhXtxCPWuwCeiX25mOVahEfIqDN8kPY1LaKLFs=";
+    aarch64-linux = "sha256-4PDekEgjNDK95BXSK0QB01hVnYjubzmJK3RQgT0MB48=";
   };
 
   releaseArch = {
