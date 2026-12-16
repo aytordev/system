@@ -14,7 +14,7 @@
     in
       lib.genAttrs overlayDirs (
         name:
-        # Existing overlays are already final: prev: functions
+          # Existing overlays are already final: prev: functions
           import (overlaysPath + "/${name}/default.nix")
       )
     else {};

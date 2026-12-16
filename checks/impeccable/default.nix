@@ -64,30 +64,33 @@
       output = package.src.outPath;
     };
   };
-  recipeParity = lib.all (candidate:
-    identity candidate.adapterEngine
-    == identity candidate.privateEngine
-    && identity candidate.adapterSkill == identity candidate.privateSkill)
-  (builtins.attrValues candidates);
+  recipeParity =
+    lib.all (candidate:
+      identity candidate.adapterEngine
+      == identity candidate.privateEngine
+      && identity candidate.adapterSkill == identity candidate.privateSkill)
+    (builtins.attrValues candidates);
   engines = lib.mapAttrs (_: candidate: candidate.adapterEngine) candidates;
   # Fetch cross-platform bytes with the host's fetcher, not a foreign builder.
-  releaseSources = lib.mapAttrs (_: candidate:
-    pkgs.fetchurl {
-      inherit (candidate.src) url;
-      sha256 = candidate.src.outputHash;
-    })
-  engines;
-  pinsMatch = lib.all (system: let
-    candidate = engines.${system};
-    expected = expectedAssets.${system};
-  in
-    candidate.version
-    == "0.1.6"
-    && candidate.releasePlatform == expected.platform
-    && candidate.src.url == "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.6/impeccable-${expected.platform}"
-    && candidate.src.outputHash == expected.hash
-    && candidate.meta.platforms == builtins.attrNames expectedAssets)
-  (builtins.attrNames expectedAssets);
+  releaseSources =
+    lib.mapAttrs (_: candidate:
+      pkgs.fetchurl {
+        inherit (candidate.src) url;
+        sha256 = candidate.src.outputHash;
+      })
+    engines;
+  pinsMatch =
+    lib.all (system: let
+      candidate = engines.${system};
+      expected = expectedAssets.${system};
+    in
+      candidate.version
+      == "0.1.6"
+      && candidate.releasePlatform == expected.platform
+      && candidate.src.url == "https://github.com/pbakaus/impeccable/releases/download/engine-v0.1.6/impeccable-${expected.platform}"
+      && candidate.src.outputHash == expected.hash
+      && candidate.meta.platforms == builtins.attrNames expectedAssets)
+    (builtins.attrNames expectedAssets);
 in
   if !available
   then

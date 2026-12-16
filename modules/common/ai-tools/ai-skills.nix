@@ -9,12 +9,13 @@
   tools = config.aytordev.programs.terminal.tools;
   catalog = import ./catalog.nix;
   # Authored sources are local paths; each packaged skill names its own subdir.
-  sources = lib.mapAttrs (_: {source, ...}:
-    source.path or "${pkgs.aytordev.${source.package}}/${source.subdir}")
-  catalog;
+  sources =
+    lib.mapAttrs (_: {source, ...}:
+      source.path or "${pkgs.aytordev.${source.package}}/${source.subdir}")
+    catalog;
   runtimePackages = lib.unique (lib.concatMap (entry:
-    lib.optional (entry ? runtimePackage) pkgs.aytordev.${entry.runtimePackage})
-  (builtins.attrValues catalog));
+      lib.optional (entry ? runtimePackage) pkgs.aytordev.${entry.runtimePackage})
+    (builtins.attrValues catalog));
   collection = pkgs.linkFarm "aytordev-skills" (lib.mapAttrsToList (name: path: {inherit name path;}) sources);
   leaves = root:
     lib.mapAttrs' (name: source: {

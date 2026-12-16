@@ -271,13 +271,13 @@ in {
 
   testZedProducerJsonActionParametersValidate = {
     expr = forced (map (parameter:
-      (validateKeymap [
-        {
-          context = "Editor";
-          bindings.action = ["Action" parameter];
-        }
-      ]).keymap)
-    actionParameters);
+        (validateKeymap [
+          {
+            context = "Editor";
+            bindings.action = ["Action" parameter];
+          }
+        ]).keymap)
+      actionParameters);
     expected = {
       success = true;
       value =

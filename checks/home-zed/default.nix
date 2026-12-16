@@ -106,12 +106,13 @@
   recorder = pkgs.writeShellScriptBin "multiplexer-recorder" ''
     printf '%s\n' "$@"
   '';
-  sessionFixtures = lib.mapAttrs (_: factory:
-    factory.build {
-      inherit pkgs;
-      package = recorder;
-    })
-  sessionFactories;
+  sessionFixtures =
+    lib.mapAttrs (_: factory:
+      factory.build {
+        inherit pkgs;
+        package = recorder;
+      })
+    sessionFactories;
   custom = evaluate {
     programs.zed-editor.userSettings = {
       which_key.delay_ms = 250;
@@ -454,17 +455,18 @@
       && (builtins.head k).context == firstContext
       && (builtins.elemAt k 1).context == normalContext
       && (builtins.elemAt k 2).context == "(EmptyPane || SharedScreen) && !menu && !VimWaiting";
-    noUnsafeSourceActions = builtins.all (entry:
-      builtins.all (
-        action: let
-          name =
-            if builtins.isList action
-            then builtins.head action
-            else action;
-        in
-          name == null || !(lib.hasPrefix "task::" name || lib.hasInfix "fff" name)
-      ) (builtins.attrValues entry.bindings))
-    k;
+    noUnsafeSourceActions =
+      builtins.all (entry:
+        builtins.all (
+          action: let
+            name =
+              if builtins.isList action
+              then builtins.head action
+              else action;
+          in
+            name == null || !(lib.hasPrefix "task::" name || lib.hasInfix "fff" name)
+        ) (builtins.attrValues entry.bindings))
+      k;
     allSelectedBindingsConsumed =
       builtins.all (
         entry: let

@@ -69,7 +69,8 @@
   upstream = load ./.;
 
   removePath = settings: path:
-    assert path != []; let
+    assert path != [];
+    let
       key = builtins.head path;
       rest = builtins.tail path;
     in
@@ -80,10 +81,10 @@
       else settings;
   mergeBlock = blocks: next: let
     lastMatch = builtins.foldl' lib.max (-1) (lib.imap0 (index: entry:
-      if contextOf entry == contextOf next
-      then index
-      else -1)
-    blocks);
+        if contextOf entry == contextOf next
+        then index
+        else -1)
+      blocks);
   in
     if lastMatch == -1
     then blocks ++ [next]
