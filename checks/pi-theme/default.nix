@@ -37,14 +37,14 @@
   themeConfig = enabled.aytordev.theme;
   render = import ../../modules/home/programs/terminal/tools/pi/theme.nix;
   variants = lib.concatLists (lib.mapAttrsToList (family: provider:
-    map (variant: {
-      name = "${family}-${variant}";
-      value = render {
-        palette = provider.variants.${variant};
-        isLight = variant == provider.lightVariant;
-      };
-    }) (builtins.attrNames provider.variants))
-  themeConfig.providers);
+      map (variant: {
+        name = "${family}-${variant}";
+        value = render {
+          palette = provider.variants.${variant};
+          isLight = variant == provider.lightVariant;
+        };
+      }) (builtins.attrNames provider.variants))
+    themeConfig.providers);
   themeFiles = pkgs.writeText "pi-themes.json" (builtins.toJSON {
     active = builtins.fromJSON enabled.home.file.${themePath}.text;
     variants = builtins.listToAttrs variants;

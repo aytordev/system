@@ -123,15 +123,16 @@
     launchdEnable = true;
   };
 
-  linuxGuardAsserts = assert linuxGuiOn.aytordev.programs.terminal.tools.pi.guiEnvironment.enable == true;
-  assert linuxDefaultOff.aytordev.programs.terminal.tools.pi.guiEnvironment.enable == false;
-  assert linuxGuiOn.launchd.enable == false;
-  assert !(linuxGuiOn.launchd.agents ? pi-gui-environment);
-  assert !(linuxDefaultOff.launchd.agents ? pi-gui-environment);
-  assert !(linuxGuiOn.home.activation ? cleanupPiGuiEnvironment);
-  assert !(linuxGuiOn.home.activation ? reconcilePiGuiEnvironment);
-  assert !(linuxDefaultOff.home.activation ? cleanupPiGuiEnvironment);
-  assert !(linuxDefaultOff.home.activation ? reconcilePiGuiEnvironment); true;
+  linuxGuardAsserts =
+    assert linuxGuiOn.aytordev.programs.terminal.tools.pi.guiEnvironment.enable == true;
+    assert linuxDefaultOff.aytordev.programs.terminal.tools.pi.guiEnvironment.enable == false;
+    assert linuxGuiOn.launchd.enable == false;
+    assert !(linuxGuiOn.launchd.agents ? pi-gui-environment);
+    assert !(linuxDefaultOff.launchd.agents ? pi-gui-environment);
+    assert !(linuxGuiOn.home.activation ? cleanupPiGuiEnvironment);
+    assert !(linuxGuiOn.home.activation ? reconcilePiGuiEnvironment);
+    assert !(linuxDefaultOff.home.activation ? cleanupPiGuiEnvironment);
+    assert !(linuxDefaultOff.home.activation ? reconcilePiGuiEnvironment); true;
 in
   if pkgs.stdenv.hostPlatform.isDarwin
   then let
