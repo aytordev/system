@@ -119,7 +119,6 @@ in {
           mount
           ouch
           piper
-          restore
           smart-enter
           smart-filter
           sudo

@@ -213,8 +213,6 @@ in {
         commonExtensions = with pkgs.vscode-extensions; [
           # Theme families supported by aytordev.theme
           kanagawa-theme
-          github.copilot
-          github.copilot-chat
           # Language extensions are not listed here: a language pack contributes them
           # through aytordev.programs.desktop.editors.vscode.extraExtensions, which
           # still reaches every profile.
