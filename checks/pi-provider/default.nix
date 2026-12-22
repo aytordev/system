@@ -51,26 +51,21 @@
     "qwen4-max" = 1000000;
   };
   standardOnly = ["deepseek-v4-pro" "glm5.3" "kimi-k3.1-pro" "qwen3.8-max"];
+  hasExpectedLimits = model: let
+    budget =
+      if model.id == "qwen3.6"
+      then 65536
+      else 32768;
+  in
+    model.contextWindow == (contexts.${model.id} or null) && model.maxTokens == budget;
+  expectedInput = id:
+    if lib.elem id ["glm5.3" "deepseek-v4-pro"]
+    then ["text"]
+    else ["text" "image"];
   checks = {
     uniqueCatalog = idsWhere (_: true) == builtins.attrNames contexts;
-    limits = lib.all (m:
-      m.contextWindow
-      == (contexts.${m.id} or null)
-      && m.maxTokens
-      == (
-        if m.id == "qwen3.6"
-        then 65536
-        else 32768
-      ))
-    models;
-    modalities = lib.all (m:
-      m.input
-      == (
-        if lib.elem m.id ["glm5.3" "deepseek-v4-pro"]
-        then ["text"]
-        else ["text" "image"]
-      ))
-    models;
+    limits = lib.all hasExpectedLimits models;
+    modalities = lib.all (m: m.input == expectedInput m.id) models;
     reasoning = lib.all (m: m.reasoning && m.name != "") models;
     extendedLevels = lib.all (level:
       idsWhere (m: (m.thinkingLevelMap.${level} or null) == level)

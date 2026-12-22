@@ -23,3 +23,5 @@ Branch: `feat/pi-nan-model-catalog` · Unit: Pi provider catalog and its availab
 - L8: The old catalog failed the new integration check on model IDs, limits and reasoning controls. The 15-model catalog passed. Pi 1.10.0 loaded all 15 IDs from the rendered file in an offline temporary home; no further inference requests were made.
 - L9: Darwin provider and agent integration builds and the Darwin flake checks passed. The Linux provider check was evaluated, not built. The formatting hook changed whitespace; the Nix parser confirmed identical expressions and the hooks passed on the next commit attempt.
 - L10: The catalog replaces `mimo-v2.5` with `mimo-v2.6-flash`. It enables extended thinking for 11 models, leaves agent assignments alone and requires a separate host activation.
+- L11: Creemos PR si no existe, commiteemos y hagamos push
+- L12: Delivery: two dependent PRs. Review the catalog, provider check and this record on `feat/pi-nan-model-catalog` against `main` first. Review agent assignments, their tests and documentation on `feat/pi-agent-model-routing` against the catalog branch. The catalog can ship alone; the new routes require its model IDs.
