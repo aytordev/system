@@ -9,14 +9,14 @@
     },
     "gentle-ai-explore": {
       "model": "nan/deepseek-v4-flash",
-      "thinking": "high"
+      "thinking": "low"
     },
     "gentle-ai-verify": {
       "model": "openai-codex/gpt-6.2-sol",
-      "thinking": "high"
+      "thinking": "xhigh"
     },
     "gentle-ai-worker": {
-      "model": "nan/glm5.3-flash",
+      "model": "nan/glm5.4",
       "thinking": "high"
     },
     "jd-fix-agent": {
@@ -24,7 +24,7 @@
       "thinking": "high"
     },
     "jd-judge-a": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/kimi-k3.1-pro",
       "thinking": "high"
     },
     "jd-judge-b": {
@@ -40,15 +40,15 @@
       "thinking": "high"
     },
     "review-resilience": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/kimi-k3.1-pro",
       "thinking": "high"
     },
     "review-risk": {
       "model": "openai-codex/gpt-6.2-astra",
-      "thinking": "high"
+      "thinking": "xhigh"
     },
     "review-refuter": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/deepseek-v4-pro",
       "thinking": "high"
     },
     "review-validator": {

@@ -2,14 +2,26 @@
 
 ## Model profiles
 
-The bundled agent-model profiles are `opensource`,
-`openai-subscription-complex`, and `hybrid-nan-openai`. The hybrid profile keeps
-nan's DeepSeek/GLM/Qwen routes and uses `openai-codex/gpt-6.2-sol` and
-`openai-codex/gpt-6.2-astra` for ChatGPT/Codex subscription-backed roles, following
-the existing subscription profile. It does not configure OpenAI API keys or
-perform login; the corresponding provider must already be authenticated in Pi.
+`opensource` is the default. It uses only NaN: Kimi K3.1 Pro coordinates and
+verifies the work. In `hybrid-nan-openai`, GPT-6.2 Astra coordinates and
+GPT-6.2 Sol verifies. Both profiles use GLM 5.4 for implementation, DeepSeek
+V4 Flash for exploration and DeepSeek V4 Pro to challenge review findings.
 
-Adding a profile does not activate it: `opensource` remains the default.
+The hybrid profile uses the same subscription models as
+`openai-subscription-complex`: `openai-codex/gpt-6.2-astra` and
+`openai-codex/gpt-6.2-sol`. Authenticate the provider in Pi before using it.
+The profiles do not configure OpenAI API keys or perform login.
+
+| Profile                       | Roles using `xhigh`                                                |
+| ----------------------------- | ------------------------------------------------------------------ |
+| `opensource`                  | `review-risk`                                                      |
+| `hybrid-nan-openai`           | `gentle-ai-verify`, `review-risk`                                  |
+| `openai-subscription-complex` | `orchestrator`, `gentle-ai-verify`, `review-risk`, `review-refuter` |
+
+[NaN](https://nan.builders/docs/models) serves GLM 5.4 through an external
+provider with zero data retention. DeepSeek V4 Pro accepts text only.
+The larger models consume more credits per token than the Flash models.
+
 To select the hybrid profile declaratively, set
 `aytordev.programs.terminal.tools.pi.agent-profiles.active = "hybrid-nan-openai"`
 and rebuild. `/gentle:profiles` can also select it at runtime; with

@@ -145,32 +145,38 @@
       agent-profiles.active = hybridProfileName;
     };
   };
+  # Independent expectations for the six NaN roles shared by both profiles.
+  profileEntry = model: thinking: {inherit model thinking;};
+  sharedNanRoles = {
+    gentle-ai-explore = profileEntry "nan/deepseek-v4-flash" "low";
+    gentle-ai-worker = profileEntry "nan/glm5.4" "high";
+    jd-judge-a = profileEntry "nan/kimi-k3.1-pro" "high";
+    review-readability = profileEntry "nan/glm5.3-flash" "medium";
+    review-resilience = profileEntry "nan/kimi-k3.1-pro" "high";
+    review-refuter = profileEntry "nan/deepseek-v4-pro" "high";
+  };
   expectedHybridProfile =
-    lib.genAttrs [
-      "gentle-ai-verify"
-      "jd-fix-agent"
-      "review-reliability"
-      "review-validator"
-    ] (_: {
-      model = "openai-codex/gpt-6.2-sol";
-      thinking = "high";
-    })
-    // lib.genAttrs ["orchestrator" "jd-judge-b" "review-risk"] (_: {
-      model = "openai-codex/gpt-6.2-astra";
-      thinking = "high";
-    })
-    // lib.genAttrs ["gentle-ai-explore" "jd-judge-a" "review-refuter" "review-resilience"] (_: {
-      model = "nan/deepseek-v4-flash";
-      thinking = "high";
-    })
-    // lib.genAttrs ["gentle-ai-worker"] (_: {
-      model = "nan/glm5.3-flash";
-      thinking = "high";
-    })
-    // lib.genAttrs ["review-readability"] (_: {
-      model = "nan/glm5.3-flash";
-      thinking = "medium";
-    });
+    sharedNanRoles
+    // {
+      orchestrator = profileEntry "openai-codex/gpt-6.2-astra" "high";
+      gentle-ai-verify = profileEntry "openai-codex/gpt-6.2-sol" "xhigh";
+      jd-fix-agent = profileEntry "openai-codex/gpt-6.2-sol" "high";
+      jd-judge-b = profileEntry "openai-codex/gpt-6.2-astra" "high";
+      review-reliability = profileEntry "openai-codex/gpt-6.2-sol" "high";
+      review-risk = profileEntry "openai-codex/gpt-6.2-astra" "xhigh";
+      review-validator = profileEntry "openai-codex/gpt-6.2-sol" "high";
+    };
+  expectedOpensourceProfile =
+    sharedNanRoles
+    // {
+      orchestrator = profileEntry "nan/kimi-k3.1-pro" "high";
+      gentle-ai-verify = profileEntry "nan/kimi-k3.1-pro" "high";
+      jd-fix-agent = profileEntry "nan/glm5.4" "high";
+      jd-judge-b = profileEntry "nan/deepseek-v4-pro" "high";
+      review-reliability = profileEntry "nan/deepseek-v4-flash" "high";
+      review-risk = profileEntry "nan/glm5.4" "xhigh";
+      review-validator = profileEntry "nan/kimi-k3.1-pro" "high";
+    };
   localNames = [
     "aytordev-pen-ops"
     "characterisation-tests"
@@ -336,6 +342,19 @@
           inherit (entry) model;
           effort = entry.thinking;
         }) (builtins.removeAttrs profile ["orchestrator" "review-refuter" "review-validator"]));
+    # The review relay reads review-refuter from models.json, not subagents.json.
+    subscriptionProfileXhigh = let
+      rendered = subscriptionHome.aytordev.programs.terminal.tools.pi.agent-profiles.rendered;
+      orchestrator = builtins.fromJSON rendered.orchestrator;
+      models = builtins.fromJSON rendered.models;
+      subagents = (builtins.fromJSON rendered.subagents).model_profiles;
+    in
+      orchestrator.defaultThinkingLevel
+      == "xhigh"
+      && builtins.attrNames (lib.filterAttrs (_: entry: entry.thinking == "xhigh") models)
+      == ["gentle-ai-verify" "review-refuter" "review-risk"]
+      && builtins.attrNames (lib.filterAttrs (_: entry: entry.effort == "xhigh") subagents)
+      == ["gentle-ai-verify" "review-risk"];
     hybridProfileRegistered = agentProfileStore.profiles ? ${hybridProfileName};
     hybridProfileRouting =
       agentProfileStore.profiles ? ${hybridProfileName}
@@ -359,6 +378,29 @@
           inherit (entry) model;
           effort = entry.thinking;
         }) (builtins.removeAttrs expectedHybridProfile ["orchestrator" "review-refuter" "review-validator"]));
+    opensourceProfileRouting =
+      agentProfileStore.profiles ? "opensource"
+      && agentProfileStore.profiles.opensource == expectedOpensourceProfile;
+    opensourceRenderedRouting = let
+      inherit (agentProfiles) rendered;
+      orchestrator = builtins.fromJSON rendered.orchestrator;
+      models = builtins.fromJSON rendered.models;
+      subagents = (builtins.fromJSON rendered.subagents).model_profiles;
+    in
+      (builtins.fromJSON rendered.store).active
+      == "opensource"
+      && orchestrator
+      == {
+        defaultProvider = "nan";
+        defaultModel = "kimi-k3.1-pro";
+        defaultThinkingLevel = "high";
+      }
+      && models == builtins.removeAttrs expectedOpensourceProfile ["orchestrator"]
+      && subagents
+      == builtins.mapAttrs (_: entry: {
+        inherit (entry) model;
+        effort = entry.thinking;
+      }) (builtins.removeAttrs expectedOpensourceProfile ["orchestrator" "review-refuter" "review-validator"]);
     defaultAgentProfileUnchanged =
       agentProfiles.active
       == "opensource"

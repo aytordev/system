@@ -4,55 +4,55 @@
   "name": "opensource",
   "config": {
     "orchestrator": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/kimi-k3.1-pro",
       "thinking": "high"
     },
     "gentle-ai-explore": {
       "model": "nan/deepseek-v4-flash",
-      "thinking": "high"
+      "thinking": "low"
     },
     "gentle-ai-verify": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/kimi-k3.1-pro",
       "thinking": "high"
     },
     "gentle-ai-worker": {
-      "model": "nan/glm5.3-flash",
+      "model": "nan/glm5.4",
       "thinking": "high"
     },
     "jd-fix-agent": {
-      "model": "nan/glm5.3-flash",
+      "model": "nan/glm5.4",
       "thinking": "high"
     },
     "jd-judge-a": {
-      "model": "nan/glm5.3-flash",
+      "model": "nan/kimi-k3.1-pro",
       "thinking": "high"
     },
     "jd-judge-b": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/deepseek-v4-pro",
       "thinking": "high"
     },
     "review-readability": {
-      "model": "nan/deepseek-v4-flash",
-      "thinking": "high"
+      "model": "nan/glm5.3-flash",
+      "thinking": "medium"
     },
     "review-reliability": {
       "model": "nan/deepseek-v4-flash",
       "thinking": "high"
     },
     "review-resilience": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/kimi-k3.1-pro",
       "thinking": "high"
     },
     "review-risk": {
-      "model": "nan/glm5.3-flash",
-      "thinking": "high"
+      "model": "nan/glm5.4",
+      "thinking": "xhigh"
     },
     "review-refuter": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/deepseek-v4-pro",
       "thinking": "high"
     },
     "review-validator": {
-      "model": "nan/deepseek-v4-flash",
+      "model": "nan/kimi-k3.1-pro",
       "thinking": "high"
     }
   }
