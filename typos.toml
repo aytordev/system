@@ -17,6 +17,13 @@ extend-exclude = [
   "modules/home/programs/terminal/emulators/ghostty/themes/**",
 ]
 
+# The verb in the original Spanish request is not the English word “considered”.
+[type.pi-nan-record]
+extend-glob = ["pi-nan-model-catalog.md"]
+
+[type.pi-nan-record.extend-words]
+consideres = "consideres"
+
 [default.extend-words]
 ags = "ags"
 ba = "ba"
