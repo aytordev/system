@@ -5,7 +5,7 @@
   "config": {
     "orchestrator": {
       "model": "openai-codex/gpt-6.2-astra",
-      "thinking": "high"
+      "thinking": "xhigh"
     },
     "gentle-ai-explore": {
       "model": "openai-codex/gpt-6.2-sol",
@@ -13,7 +13,7 @@
     },
     "gentle-ai-verify": {
       "model": "openai-codex/gpt-6.2-sol",
-      "thinking": "high"
+      "thinking": "xhigh"
     },
     "gentle-ai-worker": {
       "model": "openai-codex/gpt-6.2-sol",
@@ -45,11 +45,11 @@
     },
     "review-risk": {
       "model": "openai-codex/gpt-6.2-astra",
-      "thinking": "high"
+      "thinking": "xhigh"
     },
     "review-refuter": {
       "model": "openai-codex/gpt-6.2-sol",
-      "thinking": "high"
+      "thinking": "xhigh"
     },
     "review-validator": {
       "model": "openai-codex/gpt-6.2-sol",
