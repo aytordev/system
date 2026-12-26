@@ -8,11 +8,21 @@ Nixpkgs overlays. This directory contains overlays that modify or extend the pac
 overlays/
 ├── chromaprint/
 │   └── default.nix         # Disable chromaprint tests on Darwin
+├── gfxstream/
+│   └── default.nix         # Fix the IOSurfaceRef pointer type on Darwin
+├── gitlint/
+│   └── default.nix         # Skip the python metadata check on Darwin
+├── kvazaar/
+│   └── default.nix         # Disable kvazaar tests on Darwin
+├── lldb/
+│   └── default.nix         # Give lldb 23 a codesign binary on Darwin
+├── nix-du/
+│   └── default.nix         # Disable nix-du tests on Darwin
 ├── protonmail-bridge/
 │   ├── default.nix         # No-op the self-updater on Darwin
 │   └── install_darwin.go   # Replacement updater source
-└── kvazaar/
-    └── default.nix         # Disable kvazaar tests on Darwin
+└── zig/
+    └── default.nix         # Downgrade the zig 0.16 bootstrap pointer-type error
 ```
 
 ## How It Works
