@@ -92,6 +92,7 @@
       };
     });
   installed = home: package: lib.any (p: p.outPath == package.outPath) home.home.packages;
+  nodeCatalog = import ../../modules/common/languages/catalog.nix {inherit pkgs;};
   tools = enabled.aytordev.programs.terminal.tools;
   agentProfiles = tools.pi.agent-profiles;
   agentProfileStore = builtins.fromJSON agentProfiles.rendered.store;
@@ -274,7 +275,7 @@
     packagesEnabled = lib.all (name: installed enabled tools.${name}.package) ["pi" "gentle-ai" "gga" "engram"];
     packagesDisabled = lib.all (name: !(installed disabled tools.${name}.package)) ["pi" "gentle-ai" "gga" "engram"];
     packageOverrides = lib.all (name: overrides.aytordev.programs.terminal.tools.${name}.package == selected) ["pi" "gentle-ai" "gga" "engram"] && installed overrides selected;
-    npmPrerequisite = installed enabled pkgs.nodejs;
+    npmPrerequisite = installed enabled (lib.head (nodeCatalog.node.runtime enabled.aytordev.languages.node.version));
     noSelfUpdate = enabled.home.sessionVariables.GENTLE_AI_NO_SELF_UPDATE == "1";
     engramEnvironment =
       enabled.home.sessionVariables.ENGRAM_BIN
