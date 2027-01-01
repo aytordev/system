@@ -86,7 +86,7 @@
             tools.gh = {
               enable = true;
               auth = {
-                tokenPath = "/run/secrets/github-token";
+                tokenPath = "/tmp/home-identity-github-token";
                 accounts = {
                   personal = {
                     tokenPath = "/run/secrets/github-personal-token";
@@ -202,10 +202,25 @@ in
       fish --no-execute ${fishInitFile}
       nu --no-config-file --commands 'source ${nushellInitFile}'
       zsh -n ${zshInitFile}
-      if ${lib.getExe officialConfig.programs.gh.package} --version; then
+      ghExecutable=${lib.getExe officialConfig.programs.gh.package}
+      if [[ -L "$ghExecutable" || ! -f "$ghExecutable" ]]; then
+        echo "GitHub CLI wrapper is not a regular file in its package" >&2
+        exit 1
+      fi
+      if [[ "$(stat -c '%a' "$ghExecutable")" != "555" ]]; then
+        echo "GitHub CLI wrapper does not have mode 0555" >&2
+        exit 1
+      fi
+      runtimeTokenFile=${officialConfig.aytordev.programs.terminal.tools.gh.auth.tokenPath}
+      trap 'rm -f "$runtimeTokenFile"' EXIT
+      rm -f "$runtimeTokenFile"
+      if "$ghExecutable" --version >/dev/null 2>&1; then
         echo "GitHub CLI wrapper did not fail closed" >&2
         exit 1
       fi
+      printf 'home-identity-test-token\n' > "$runtimeTokenFile"
+      "$ghExecutable" --version >/dev/null
+      rm -f "$runtimeTokenFile"
       if ${lib.getExe hcloudWrappedPackage} version; then
         echo "Hetzner Cloud wrapper did not fail closed" >&2
         exit 1

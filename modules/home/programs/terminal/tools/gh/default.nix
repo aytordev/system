@@ -33,7 +33,7 @@
     meta.mainProgram = "gh";
     postBuild = ''
       rm -f "$out/bin/gh"
-      ln -s ${wrappedExecutable} "$out/bin/gh"
+      install -m 0555 ${wrappedExecutable} "$out/bin/gh"
     '';
   };
   effectivePackage =
